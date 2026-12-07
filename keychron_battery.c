@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2026 Chris Sutcliff <chris@sutcliff.me>
  *
- * This driver queries battery level from Keychron wireless mice via
+ * This driver queries battery level from Keychron and Lemokey wireless mice via
  * vendor-specific HID commands. It sends a status request on the control
  * endpoint and takes the response from the HID core's input reports
  * (raw_event), then exposes the battery level via the power_supply
@@ -15,6 +15,8 @@
  *   - Keychron M5 (wireless via Ultra-Link 8K receiver): 3434:d028
  *   - Keychron M6 (wired mode): 3434:d049
  *   - Keychron M6 (wireless via Ultra-Link 8K receiver): 3434:d028
+ *   - Lemokey G1 (wired mode): 362d:d033
+ *   - Lemokey G1 (wireless via Lemokey Ultra-Link 8K receiver): 362d:d028
  *
  * The receiver has the same USB ID for every mouse, so when connected
  * through it the model is found by asking the receiver for the VID/PID of
@@ -32,8 +34,10 @@
 #include <linux/unaligned.h>
 
 #define USB_VENDOR_ID_KEYCHRON		0x3434
+#define USB_VENDOR_ID_LEMOKEY		0x362d
 #define USB_DEVICE_ID_KEYCHRON_M5	0xd048
 #define USB_DEVICE_ID_KEYCHRON_M6	0xd049
+#define USB_DEVICE_ID_LEMOKEY_G1	0xd033
 #define USB_DEVICE_ID_KEYCHRON_RECV	0xd028
 #define USB_DEVICE_ID_KEYCHRON_G4	0xd06d
 
@@ -99,7 +103,10 @@ static const struct hid_device_id keychron_devices[] = {
 	  .driver_data = (kernel_ulong_t)"Keychron M6 8K" },
 	{ HID_USB_DEVICE(USB_VENDOR_ID_KEYCHRON, USB_DEVICE_ID_KEYCHRON_G4),
 	  .driver_data = (kernel_ulong_t)"Keychron G4" },
+	{ HID_USB_DEVICE(USB_VENDOR_ID_LEMOKEY, USB_DEVICE_ID_LEMOKEY_G1),
+	  .driver_data = (kernel_ulong_t)"Lemokey G1" },
 	{ HID_USB_DEVICE(USB_VENDOR_ID_KEYCHRON, USB_DEVICE_ID_KEYCHRON_RECV) },
+	{ HID_USB_DEVICE(USB_VENDOR_ID_LEMOKEY, USB_DEVICE_ID_KEYCHRON_RECV) },
 	{ }
 };
 MODULE_DEVICE_TABLE(hid, keychron_devices);
