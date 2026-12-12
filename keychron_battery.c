@@ -540,8 +540,13 @@ static int keychron_probe(struct hid_device *hdev,
 	 * Try an initial query to see if the mouse is awake. A failure here is
 	 * expected for a sleeping wireless mouse and must NOT abort: the poll
 	 * worker keeps retrying.
+	 *
+	 * The HID core drops input reports while probe() runs, so I/O must be
+	 * started or raw_event never sees the reply.
 	 */
+	hid_device_io_start(hdev);
 	ret = keychron_detect_model(kdev);
+	hid_device_io_stop(hdev);
 	if (ret) {
 		hid_info(hdev, "initial query failed (%d), mouse likely asleep; will keep polling\n",
 			 ret);
